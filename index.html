@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ai Là Triệu Phú EDU 3.0 - Siêu Cấp</title>
+    <!-- Thư viện hỗ trợ -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/polyfill/3.111.0/polyfill.min.js"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap');
+        body { font-family: 'Roboto', sans-serif; background: #020617; color: white; overflow: hidden; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .bg-gradient-vtv3 { background: radial-gradient(circle at center, #001d3d 0%, #000814 100%); }
+        .gold-text { color: #ffc300; }
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.1); }
+        
+        /* Cố định khung hình điện thoại 9:16 chuyên nghiệp */
+        .mobile-frame { 
+            width: min(100vw, 420px); 
+            height: min(100vh, 746px); 
+            display: flex; 
+            flex-direction: column; 
+            position: relative; 
+            border: 2px solid #1e293b; 
+            box-shadow: 0 0 100px rgba(0,0,0,1); 
+            background: #000814;
+            overflow: hidden;
+            border-radius: 24px;
+        }
+        
+        /* Đồng bộ Font Size 14pt theo yêu cầu của Thầy */
+        #q-text, .option-btn, #q-number, #q-score-ui, .tf-btn, .info-label, .summary-text, .ms-text, .label-header { 
+            font-size: 14pt !important; 
+            font-weight: 700; 
+        }
+
+        #q-text { line-height: 1.35; margin-bottom: 0.8rem; text-align: left; }
+        .option-btn { 
+            background: linear-gradient(90deg, #003566 0%, #001d3d 100%); 
+            border: 2px solid #003566; 
+            transition: 0.1s; 
+            text-align: left; 
+            padding: 8px 14px; 
+            border-radius: 16px; 
+            width: 100%; 
+            color: white; 
+            display: flex; 
+            align-items: center; 
+        }
+        .option-btn:hover { border-color: #ffc300; transform: scale(1.01); }
+        .option-selected { background: #ffc300 !important; color: #000 !important; border-color: #ffd60a !important; }
+        .option-correct { background: #2ecc71 !important; color: white !important; border-color: #2ecc71 !important; }
+        .option-wrong { background: #e74c3c !important; color: white !important; border-color: #e74c3c !important; }
+        
+        /* Thu nhỏ thanh cuộn */
+        ::-webkit-scrollbar { width: 3px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+
+        /* Cột tiến trình sát lề trên 1cm và lề phải */
+        #right-panel { width: 18%; background: rgba(0,0,0,0.98); border-left: 1px solid rgba(255,255,255,0.1); padding-top: 1cm; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; }
+        #ladder-container { display: flex; flex-direction: column-reverse; width: 100%; }
+        
+        /* Khoảng cách câu và điểm 2mm */
+        .ladder-row { display: grid; grid-template-columns: 1rem 1fr; gap: 2mm; padding: 2px 4px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 9px; font-weight: 700; color: #64748b; text-align: right; }
+        .ladder-row.active { background: #ffc300 !important; color: #000 !important; font-weight: 900; }
+        
+        .exam-grid { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 5px; width: 100%; }
+        .exam-node { background: #1e293b; border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 10px 0; text-align: center; font-size: 10px; font-weight: 900; cursor: pointer; color: #64748b; }
+        .exam-node.done { background: #10b981; color: white; }
+        .exam-node.current { border: 2px solid #ffc300; color: #ffc300; }
+
+        .digit-box { width: 36px; height: 48px; background: #001d3d; border: 2px solid #ffc300; border-radius: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #fff; outline: none; }
+        .tf-btn { font-size: 13pt !important; padding: 2px 6px; border-radius: 6px; font-weight: 900; min-width: 45px; line-height: 1.2; }
+
+        .avatar-corner { width: 55px; height: 55px; border-radius: 50%; border: 3px solid #ffc300; overflow: hidden; background: #1e293b; }
+        
+        .fixed-copyright-footer { position: absolute; bottom: 0; width: 100%; height: 35px; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.9); border-top: 1px solid rgba(255,255,255,0.1); z-index: 5000; pointer-events: none; }
+        .footer-text { font-size: 8px; color: rgba(255,255,255,0.4); text-transform: uppercase; text-align: center; }
+
+        /* Vùng cào điểm số phủ lên bảng vinh danh */
+        #scratch-card-wrapper { position: relative; width: 100%; max-width: 350px; margin: 15px auto; border-radius: 35px; overflow: hidden; }
+        #scratch-canvas { position: absolute; top: 0; left: 0; z-index: 20; cursor: crosshair; touch-action: none; width: 100%; height: 100%; border-radius: 35px; }
+        #result-info-box { position: relative; z-index: 10; width: 100%; opacity: 0; /* Hiện rõ dần khi cào */ }
+
+        #modal-delete-confirm { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.95); display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .delete-box { background: #1e293b; border: 4px solid #ef4444; padding: 25px; border-radius: 24px; width: 100%; max-width: 320px; text-align: center; }
+        
+        .hidden { display: none !important; }
+        .admin-table { font-size: 8px; width: 100%; border-collapse: collapse; background: white; color: black; }
+        .admin-table th { cursor: pointer; background: #0f172a; color: #ffc300; padding: 10px 4px; border: 1px solid #334155; }
+        .admin-table td { padding: 6px 3px; border: 1px solid #e2e8f0; text-align: center; font-weight: 600; }
+        
+        .milestone-modal { position: fixed; inset: 0; z-index: 3000; background: rgba(0,0,0,0.98); display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+        .milestone-box { border: 8px solid #ffc300; background: #b91c1c; padding: 30px; border-radius: 30px; width: 100%; max-width: 380px; }
+    </style>
+</head>
+<body>
+
+<div id="app" class="mobile-frame bg-gradient-vtv3">
+    <div class="fixed-copyright-footer"><div class="footer-text">Bản quyền thuộc về Trường THCS Thuỷ Phương, Thành phố Huế</div></div>
+
+    <!-- MÀN HÌNH CHỦ -->
+    <div id="screen-home" class="flex-1 flex flex-col p-5 items-center justify-center space-y-4 text-center overflow-y-auto">
+        <div class="text-center">
+            <h1 class="text-2xl font-black gold-text italic drop-shadow-lg uppercase">Ai Là Triệu Phú Edu 3.0</h1>
+            <div class="bg-white text-blue-900 px-5 py-0.5 rounded-full font-black text-xs inline-block shadow-lg mt-1 tracking-widest uppercase"> BÀI 55. NGÂN HÀ </div>
+        </div>
+
+        <div class="flex space-x-5 w-full justify-center">
+            <div class="flex flex-col items-center">
+                <div class="rounded-full border-4 border-yellow-500 overflow-hidden cursor-pointer bg-slate-800 shadow-2xl" style="width: 75px; height: 75px;" onclick="document.getElementById('file-mc').click()">
+                    <img id="view-mc" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sam" class="w-full h-full object-cover">
+                </div>
+                <span class="text-[8px] font-bold mt-1 opacity-70 uppercase text-white">Ảnh MC</span>
+                <input type="file" id="file-mc" class="hidden" accept="image/*" onchange="window.previewImg(this, 'view-mc', 'mc')">
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="rounded-full border-4 border-blue-500 overflow-hidden cursor-pointer bg-slate-800 shadow-2xl" style="width: 75px; height: 75px;" onclick="document.getElementById('file-player').click()">
+                    <img id="view-player" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" class="w-full h-full object-cover">
+                </div>
+                <span class="text-[8px] font-bold mt-1 opacity-70 uppercase text-white">Thí sinh</span>
+                <input type="file" id="file-player" class="hidden" accept="image/*" onchange="window.previewImg(this, 'view-player', 'player')">
+            </div>
+        </div>
+
+        <div class="w-full space-y-2 glass p-5 rounded-[25px]">
+            <input type="text" id="in-name" placeholder="Họ và tên" class="w-full p-2.5 bg-white/10 rounded-lg outline-none text-white font-bold border border-white/10 text-sm">
+            <input type="text" id="in-sbd" placeholder="Số báo danh" class="w-full p-2.5 bg-white/10 rounded-lg outline-none text-white font-bold border border-white/10 text-sm">
+            <div class="grid grid-cols-3 gap-2">
+                <input type="text" id="in-class" placeholder="Lớp" class="w-full p-2.5 bg-white/10 rounded-lg outline-none text-white font-bold border border-white/10 text-sm">
+                <input type="text" id="in-school" placeholder="Trường" class="col-span-2 w-full p-2.5 bg-white/10 rounded-lg outline-none text-white font-bold border border-white/10 text-sm">
+            </div>
+        </div>
+
+        <div class="w-full space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+                <button onclick="window.startGame('LUYEN_TAP')" class="bg-blue-600 py-4 rounded-xl font-black text-sm shadow-lg active:scale-95 transition-all uppercase text-white">Luyện Tập</button>
+                <button onclick="window.startGame('KIEM_TRA')" class="bg-green-600 py-4 rounded-xl font-black text-sm shadow-lg active:scale-95 transition-all uppercase text-white">Kiểm Tra</button>
+            </div>
+            <button onclick="window.startGame('GHE_NONG')" class="w-full bg-red-600 py-4.5 rounded-xl font-black text-lg shadow-xl active:scale-95 transition-all uppercase text-white font-black">Ngồi Vào Ghế Nóng</button>
+        </div>
+
+        <div class="flex space-x-2 w-full pb-8 text-white">
+            <button onclick="window.showModal('modal-rules')" class="flex-1 bg-slate-700 py-2.5 rounded-lg font-bold text-[9px] uppercase">Thể lệ</button>
+            <button onclick="window.showModal('modal-login')" class="flex-1 bg-slate-800 py-2.5 rounded-lg font-bold text-[9px] uppercase">Quản trị</button>
+        </div>
+    </div>
+
+    <!-- MÀN HÌNH CHƠI -->
+    <div id="screen-game" class="hidden flex-1 flex flex-col overflow-hidden">
+        <header class="p-2.5 bg-black/80 border-b border-white/10 flex justify-between items-center z-10">
+            <div class="flex items-center space-x-2">
+                <div class="avatar-corner border-yellow-500"><img id="game-mc-img" src="" class="w-full h-full object-cover"></div>
+                <div class="text-[8px] leading-tight">
+                    <p class="gold-text font-black uppercase">MC Truyền Hình</p>
+                    <p id="ui-timer" class="text-red-500 font-black text-[10px]">180s</p>
+                </div>
+            </div>
+            <div id="help-btns" class="flex space-x-1">
+                <button id="h-5050" onclick="window.useHelp('5050')" class="w-8 h-8 rounded-full bg-blue-700 border-2 border-white/20 text-[8px] font-black text-white">50:50</button>
+                <button id="h-audience" onclick="window.useHelp('audience')" class="w-8 h-8 rounded-full bg-blue-700 border-2 border-white/20 text-sm">👤</button>
+                <button id="h-call" onclick="window.useHelp('call')" class="w-8 h-8 rounded-full bg-blue-700 border-2 border-white/20 text-sm">📞</button>
+                <button id="h-expert" onclick="window.useHelp('expert')" class="hidden w-8 h-8 rounded-full bg-indigo-700 border-2 border-white/20 text-sm">🎓</button>
+            </div>
+            <div class="flex items-center space-x-1.5 text-right">
+                <div class="text-[8px] leading-tight overflow-hidden text-white">
+                    <p id="ui-p-name" class="font-black truncate w-24 uppercase text-blue-400 font-black"></p>
+                    <p id="ui-p-info" class="opacity-80"></p>
+                    <p id="ui-game-mode" class="opacity-100 gold-text font-black uppercase text-[7pt]"></p>
+                </div>
+                <div class="avatar-corner border-blue-500"><img id="game-player-img" src="" class="w-full h-full object-cover"></div>
+            </div>
+        </header>
+
+        <div class="flex flex-1 overflow-hidden">
+            <div class="flex-1 p-3 overflow-y-auto flex flex-col relative" id="game-content">
+                <div class="flex justify-between items-end border-b border-white/20 pb-1 mb-2">
+                    <span id="q-number" class="label-header gold-text italic font-black">CÂU 1</span>
+                    <span id="q-score-ui" class="label-header opacity-70 uppercase text-white font-black">ĐIỂM: 0.0</span>
+                </div>
+                <div id="q-text" class="glass p-4 rounded-xl text-white"></div>
+                <div id="q-options" class="grid grid-cols-1 gap-2"></div>
+                <div id="q-hint-box" class="hidden mt-4 p-4 bg-yellow-400/10 border border-yellow-400/30 rounded-2xl italic text-[10px] text-yellow-100 shadow-lg text-white font-black"></div>
+                <div class="h-32 shrink-0"></div>
+            </div>
+            <div id="right-panel">
+                <div id="ladder-container"></div>
+                <div id="exam-nav" class="hidden flex-1 overflow-y-auto">
+                    <div class="exam-grid" id="exam-grid"></div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="p-3 pb-8 bg-black border-t border-white/10 flex items-center justify-between z-20">
+            <button id="btn-stop" onclick="window.confirmStop()" class="hidden bg-red-900/40 text-red-400 px-3 py-2 rounded-lg font-black text-[9px] uppercase border border-red-500/30">Dừng chơi</button>
+            <div class="flex-1"></div>
+            <button id="btn-next" onclick="window.nextQ()" class="hidden bg-green-600 text-white px-6 py-3 rounded-lg font-black text-xs uppercase shadow-lg text-white">Tiếp tục</button>
+            <button id="btn-submit" onclick="window.submitAns()" class="bg-yellow-500 text-black px-8 py-3 rounded-lg font-black text-xs uppercase shadow-lg text-black font-black">Gửi kết quả</button>
+        </footer>
+    </div>
+
+    <!-- MÀN HÌNH VINH DANH -->
+    <div id="screen-result" class="hidden flex-1 flex flex-col items-center justify-center p-6 space-y-4 text-center overflow-y-auto">
+        <h1 class="text-2xl font-black gold-text italic uppercase">AI LÀ TRIỆU PHÚ EDU 3.0</h1>
+        
+        <p id="scratch-msg" class="hidden text-yellow-400 font-black mb-2 animate-bounce uppercase text-[10px]">Hãy cào để biết kết quả!</p>
+        
+        <div id="scratch-card-wrapper" class="hidden">
+            <!-- Bảng kết quả nằm bên dưới lớp cào -->
+            <div id="result-info-box" class="glass p-6 rounded-[35px] w-full border-2 border-white/10 shadow-2xl">
+                <div id="res-summary" class="summary-text mb-3 leading-relaxed text-white"></div>
+                <div id="simple-score-view" class="relative inline-block">
+                    <span id="res-score" class="text-7xl font-black text-yellow-400 font-black">0.0</span>
+                    <span class="absolute -top-2 -right-4 bg-red-600 px-2 py-0.5 rounded-full text-[8px] font-black uppercase text-white font-black">Điểm</span>
+                </div>
+                <div id="res-rank" class="mt-4 gold-text font-black text-xl uppercase text-center"></div>
+            </div>
+            <!-- Lớp phủ Canvas cào bạc -->
+            <canvas id="scratch-canvas"></canvas>
+        </div>
+
+        <button id="btn-show-hist" onclick="window.showHistory()" class="hidden w-full bg-blue-700 p-4 rounded-[20px] font-black text-sm shadow-xl uppercase text-white font-black">Sổ tay tri thức</button>
+        <button onclick="location.reload()" class="w-full bg-slate-800 p-4 rounded-[20px] font-black text-sm shadow-xl uppercase text-white font-black">Về trang chủ</button>
+    </div>
+
+    <!-- QUẢN TRỊ -->
+    <div id="screen-admin" class="hidden flex-1 flex flex-col bg-white text-black p-4 overflow-hidden text-black">
+        <div class="flex justify-between items-center mb-4 bg-slate-100 p-3 rounded-xl border border-slate-200">
+            <h2 class="font-black text-blue-900 uppercase text-xs">HỆ THỐNG QUẢN TRỊ</h2>
+            <button onclick="location.reload()" class="bg-red-600 text-white px-4 py-2 rounded-lg text-[9px] font-black shadow-lg">THOÁT</button>
+        </div>
+        <div class="grid grid-cols-2 gap-3 mb-4">
+            <button onclick="window.exportExcel()" class="bg-emerald-600 text-white py-3 rounded-lg font-black text-[9px] uppercase shadow-md text-white font-black">📊 XUẤT EXCEL (*.xlsx)</button>
+            <button onclick="window.showStats()" class="bg-indigo-600 text-white py-3 rounded-lg font-black text-[9px] uppercase shadow-md text-white font-black text-white">📈 THỐNG KÊ BIỂU ĐỒ</button>
+        </div>
+        <div class="flex-1 overflow-auto border-2 border-slate-200 rounded-2xl bg-slate-50 shadow-inner text-black">
+            <table class="admin-table w-full text-center">
+                <thead class="sticky top-0 bg-slate-200 font-black">
+                    <tr>
+                        <th onclick="window.sortAdmin('sbd')">SBD</th>
+                        <th onclick="window.sortAdmin('name')">Họ tên</th>
+                        <th onclick="window.sortAdmin('class')">Lớp</th>
+                        <th onclick="window.sortAdmin('school')">Trường</th>
+                        <th onclick="window.sortAdmin('score')">Điểm</th>
+                        <th>Xóa</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-tbody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- MODAL XÓA BẢO MẬT -->
+    <div id="modal-delete-confirm" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6 bg-black/95">
+        <div class="delete-box">
+            <p class="text-white font-bold mb-4 text-sm">Xác nhận mật khẩu Quản trị để xóa:</p>
+            <input type="password" id="delete-pass-input" placeholder="********" class="w-full p-3 bg-white/5 rounded-xl border border-red-500/30 mb-4 text-center text-white outline-none">
+            <div class="flex space-x-2">
+                <button onclick="window.cancelDelete()" class="flex-1 bg-slate-700 py-2.5 rounded-lg font-bold text-white text-xs">HỦY</button>
+                <button onclick="window.confirmDelete()" class="flex-1 bg-red-600 py-2.5 rounded-lg font-black text-white text-xs">XÓA</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALS HỆ THỐNG -->
+    <div id="modal-login" class="hidden fixed inset-0 z-[100] bg-black/98 flex items-center justify-center p-8 text-black">
+        <div class="bg-slate-900 border-2 border-yellow-500/50 p-8 rounded-[40px] w-full max-w-xs text-center text-white">
+            <h3 class="gold-text font-black text-lg mb-6 uppercase text-center font-black">Xác thực Admin</h3>
+            <input type="password" id="admin-pass" placeholder="********" class="w-full p-3 bg-white/5 rounded-xl border border-red-500/30 mb-6 text-center text-white outline-none">
+            <div class="flex space-x-3">
+                <button onclick="window.hideModal('modal-login')" class="flex-1 bg-slate-700 p-2 rounded-lg font-bold text-white uppercase text-xs">Hủy</button>
+                <button onclick="window.checkAdmin()" class="flex-1 bg-yellow-500 text-black py-2 rounded-lg font-black uppercase text-xs text-white">Vào</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-rules" class="hidden fixed inset-0 z-[4000] bg-black/98 flex items-center justify-center p-6 text-white text-center">
+        <div class="bg-blue-900 border-4 border-yellow-500 p-6 rounded-[35px] w-full max-sm shadow-2xl text-white">
+            <h3 class="gold-text font-black text-xl mb-4 uppercase italic text-center"> THỂ LỆ TRÒ CHƠI AI LÀ TRIỆU PHÚ EDU 3.0</h3>
+            <div class="text-xs space-y-3 h-[40vh] overflow-y-auto pr-2 leading-relaxed font-medium text-left">
+                <p>1. Chinh phục 20 câu hỏi (12 Trắc nghiệm, 4 Đúng/Sai, 4 Trả lời ngắn).</p>
+                <p>2. Chế độ Luyện tập & Ghế nóng: Sai 1 câu dừng cuộc chơi ngay. Có 3 quyền trợ giúp: 50:50 (chỉ áp dụng từ câu 1 đến câu 12); Hỏi ý kiến khán giả; Gọi điện cho người thân; Từ câu hỏi thứ 13, có thêm quyền trợ giúp: hỏi ý kiến chuyên gia. </p>
+                <p>3. Nếu chọn KIỂM TRA: Phải làm đủ 20 câu mới được nộp bài.</p>
+                <p>4. Ở chế độ KIỂM TRA và NGỒI VÀO GHẾ NÓNG: Tuyệt đối không chuyển tab, hoặc chuyển sang màn hình khác, nếu vi phạm, hệ thống sẽ tự động thu bài.</p>
+            </div>
+            <button onclick="window.hideModal('modal-rules')" class="w-full mt-6 bg-yellow-500 text-black py-3 rounded-xl font-black shadow-xl uppercase font-black text-sm">Đóng</button>
+        </div>
+    </div>
+
+    <div id="modal-history" class="hidden fixed inset-0 z-[5000] bg-slate-100 overflow-y-auto p-5 text-black font-black">
+        <div class="flex justify-between items-center mb-6 border-b-2 border-slate-200 pb-4 sticky top-0 bg-slate-100 z-10 text-black">
+            <h3 class="text-xl font-black text-blue-900 uppercase italic text-center">Sổ tay tri thức</h3>
+            <button onclick="window.hideModal('modal-history')" class="bg-red-600 text-white px-6 py-2 rounded-full font-black text-xs uppercase shadow-lg text-white font-black">Đóng</button>
+        </div>
+        <div id="history-list" class="space-y-10 pb-20 text-left"></div>
+    </div>
+
+    <div id="milestone-modal" class="hidden milestone-modal">
+        <div class="milestone-box text-white">
+            <div class="milestone-title font-black text-white text-[16pt] uppercase mb-2">Chúc Mừng Bạn!</div>
+            <div id="ms-text" class="ms-text mb-8 leading-relaxed font-black text-white"></div>
+            <button onclick="window.closeMilestone()" class="bg-yellow-500 text-black px-12 py-4 rounded-full font-black text-xl shadow-2xl uppercase font-black text-white font-black">Tiếp tục hành trình</button>
+        </div>
+    </div>
+
+    <div id="modal-stats" class="hidden fixed inset-0 z-[1100] bg-black/95 flex items-center justify-center p-6 text-black text-center text-black">
+        <div class="bg-white p-8 rounded-[40px] w-full max-sm shadow-2xl text-center text-black">
+            <h3 class="text-xl font-black text-blue-900 mb-6 uppercase italic font-black">Biểu đồ chất lượng</h3>
+            <div id="stats-bars" class="space-y-4 text-left text-black"></div>
+            <button onclick="window.hideModal('modal-stats')" class="w-full mt-8 bg-red-600 text-white py-4 rounded-2xl font-black shadow-xl uppercase text-white font-black text-sm">Đóng</button>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, getDocs, query, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // --- FIREBASE ---
+    const firebaseConfig = {
+        apiKey: "AIzaSyABRRwxTTwbPVTlsu6e22zTGPmMMHhJggY",
+        authDomain: "ailatrieuphuedu30.firebaseapp.com",
+        projectId: "ailatrieuphuedu30",
+        storageBucket: "ailatrieuphuedu30.firebasestorage.app",
+        messagingSenderId: "311640935009",
+        appId: "1:311640935009:web:359d3e1b71ffad26b17820"
+    };
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const appId = 'ailatrieuphuedu30bai51';
+
+    // --- UTILS ---
+    const pingSound = new Audio('https://www.soundjay.com/buttons/sounds/button-37a.mp3');
+    const playPing = () => { if(pingSound) { pingSound.currentTime = 0; pingSound.play().catch(()=>{}); } };
+    const shuffleArray = (arr) => { for(let i=arr.length-1; i>0; i--){ let j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; };
+
+    async function compressImage(base64Str) {
+        return new Promise((resolve) => {
+            const img = new Image(); img.src = base64Str;
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                let w = img.width, h = img.height;
+                if (w > 120) { h *= 120/w; w = 120; }
+                canvas.width = w; canvas.height = h;
+                canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                resolve(canvas.toDataURL('image/jpeg', 0.6));
+            };
+        });
+    }
+
+
+// // --- NGÂN HÀNG CÂU HỎI Bài 55. NGÂN HÀ ---
+
+
+/* NGÂN HÀNG CÂU HỎI HUE SMARTTEST 7991 
+  Chủ đề: Bài 55 - Ngân Hà
+  Bản quyền: Thạc sĩ Nguyễn Văn Cần & THCS Thủy Phương
+*/
+
+// --- PHẦN I: TRẮC NGHIỆM ĐA LỰA CHỌN (BANK_MCQ) ---
+const BANK_MCQ = [
+  {
+    id: "55.1",
+    q: "Khi nói về quy mô của hệ Mặt Trời trong vũ trụ, nhận định nào sau đây là ĐÚNG?",
+    a: [
+      "Hệ Mặt Trời bao trùm toàn bộ không gian của Ngân Hà.",
+      "Hệ Mặt Trời chỉ là một trong hàng trăm tỉ hệ sao thuộc Ngân Hà.",
+      "Ngân Hà là một bộ phận nằm bên trong hệ Mặt Trời.",
+      "Hệ Mặt Trời và Ngân Hà là hai khái niệm hoàn toàn giống nhau."
+    ],
+    c: 1,
+    ex: "Ngân Hà là một thiên hà chứa hàng trăm tỉ ngôi sao, trong đó Mặt Trời chỉ là một ngôi sao trung bình và hệ Mặt Trời là một phần nhỏ bé trong đó."
+  },
+  {
+    id: "55.2",
+    q: "Hệ Mặt Trời nằm ở vị trí nào trong Ngân Hà?",
+    a: [
+      "Nằm ngay tại tâm của Ngân Hà.",
+      "Nằm ở vùng rìa của Ngân Hà.",
+      "Nằm ngoài phạm vi của Ngân Hà.",
+      "Nằm ở điểm cao nhất của Ngân Hà."
+    ],
+    c: 1,
+    ex: "Hệ Mặt Trời nằm ở vùng rìa, cách tâm Ngân Hà khoảng 2/3 bán kính của nó (thuộc nhánh xoắn ốc Orion)."
+  },
+  {
+    id: "55.3",
+    q: "Tại sao chúng ta có thể khẳng định hệ Mặt Trời chỉ là một phần rất nhỏ của Ngân Hà?",
+    a: [
+      "Vì Mặt Trời là ngôi sao lớn nhất trong Ngân Hà.",
+      "Vì Ngân Hà chứa hàng trăm tỉ ngôi sao tương tự hoặc lớn hơn Mặt Trời.",
+      "Vì hệ Mặt Trời không có sự chuyển động quanh tâm Ngân Hà.",
+      "Vì khoảng cách giữa các hành tinh trong hệ Mặt Trời là lớn nhất vũ trụ."
+    ],
+    c: 1,
+    ex: "Quy mô khổng lồ của Ngân Hà được thể hiện qua con số hàng trăm tỉ ngôi sao, khiến hệ Mặt Trời trở nên vô cùng bé nhỏ khi so sánh."
+  },
+  {
+    id: "55.4",
+    q: "Thiên hà chứa hệ Mặt Trời của chúng ta có tên gọi phổ biến là gì?",
+    a: ["Thiên hà Tiên Nữ.", "Thiên hà Mắt Đen.", "Ngân Hà.", "Thiên hà Xoắn Ốc Lớn."],
+    c: 2,
+    ex: "Ngân Hà (Milky Way) là tên gọi chính thức của thiên hà mà chúng ta đang sinh sống."
+  },
+  {
+    id: "55.5",
+    q: "Đặc điểm hình dạng của Ngân Hà giúp giải thích vị trí của hệ Mặt Trời là:",
+    a: [
+      "Ngân Hà có dạng hình cầu, hệ Mặt Trời nằm ở lõi.",
+      "Ngân Hà có dạng đĩa phẳng xoắn ốc, hệ Mặt Trời nằm trên một nhánh xoắn ốc.",
+      "Ngân Hà có dạng hình hộp, hệ Mặt Trời nằm ở một góc.",
+      "Ngân Hà có dạng đường thẳng, hệ Mặt Trời nằm ở giữa."
+    ],
+    c: 1,
+    ex: "Cấu trúc đĩa xoắn ốc với các nhánh xoắn là nơi phân bố các ngôi sao, trong đó có hệ Mặt Trời của chúng ta."
+  },
+  {
+    id: "55.6",
+    q: "Dải Ngân Hà quan sát được trên bầu trời đêm từ Trái Đất là:",
+    a: [
+      "Toàn bộ các hành tinh trong hệ Mặt Trời.",
+      "Một phần hình chiếu của thiên hà chúng ta đang sống.",
+      "Ánh sáng từ một ngôi sao chổi đang bay ngang qua.",
+      "Bụi bẩn trong bầu khí quyển Trái Đất phản xạ ánh sáng."
+    ],
+    c: 1,
+    ex: "Dải sáng mờ trắng đục đó chính là ánh sáng từ hàng tỉ ngôi sao trong đĩa thiên hà Ngân Hà khi nhìn từ bên trong."
+  },
+  {
+    id: "55.7",
+    q: "Nếu coi Ngân Hà là một thành phố lớn, thì hệ Mặt Trời tương ứng với hình ảnh nào sau đây để thể hiện đúng quy mô?",
+    a: [
+      "Toàn bộ trung tâm thành phố.",
+      "Một ngôi nhà nhỏ ở vùng ngoại ô.",
+      "Một quận sầm uất nhất thành phố.",
+      "Toàn bộ hệ thống giao thông của thành phố."
+    ],
+    c: 1,
+    ex: "So sánh này giúp hình dung rõ sự nhỏ bé và vị trí xa trung tâm (vùng rìa) của hệ Mặt Trời trong thiên hà."
+  },
+  {
+    id: "55.8",
+    q: "Hệ Mặt Trời bao gồm Mặt Trời và các thiên thể quay quanh nó. Toàn bộ hệ thống này thuộc về:",
+    a: ["Một thiên hà có tên là Ngân Hà.", "Một hệ sao lớn hơn có tên là Hệ Ngân Hà.", "Không gian trống rỗng giữa các thiên hà.", "Trung tâm của toàn vũ trụ."],
+    c: 0,
+    ex: "Hệ Mặt Trời là một thành phần nhỏ nằm trong cấu trúc lớn hơn là thiên hà Ngân Hà."
+  },
+  {
+    id: "55.9",
+    q: "Nhận định nào sau đây giải thích SAI về mối quan hệ giữa hệ Mặt Trời và Ngân Hà?",
+    a: [
+      "Hệ Mặt Trời quay quanh tâm Ngân Hà với chu kì hàng triệu năm.",
+      "Ngân Hà là một tập hợp các thiên hà nhỏ hơn, trong đó có hệ Mặt Trời.",
+      "Khoảng cách từ hệ Mặt Trời đến tâm Ngân Hà là rất lớn.",
+      "Ánh sáng từ các ngôi sao khác trong Ngân Hà phải mất hàng nghìn năm mới đến được hệ Mặt Trời."
+    ],
+    c: 1,
+    ex: "Ngân Hà là một thiên hà đơn lẻ, không phải là tập hợp của các thiên hà khác."
+  },
+  {
+    id: "55.10",
+    q: "Khẳng định nào sau đây là ĐÚNG khi nói về Ngân Hà?",
+    a: [
+      "Ngân Hà chỉ chứa duy nhất Mặt Trời và 8 hành tinh.",
+      "Ngân Hà là một hệ thống phẳng chứa hàng trăm tỉ ngôi sao.",
+      "Ngân Hà là tên gọi khác của dải Mặt Trời.",
+      "Ngân Hà là vật thể nhỏ nhất trong hệ Mặt Trời."
+    ],
+    c: 1,
+    ex: "Ngân Hà có cấu trúc dạng đĩa phẳng và quy mô khổng lồ với số lượng sao lên tới hàng trăm tỉ."
+  },
+  {
+    id: "55.11",
+    q: "Khi quan sát Ngân Hà từ bên ngoài không gian, hệ Mặt Trời sẽ hiện ra như thế nào?",
+    a: [
+      "Một điểm sáng khổng lồ át hết các ngôi sao khác.",
+      "Một điểm sáng vô cùng nhỏ bé, khó có thể phân biệt giữa hàng tỉ ngôi sao khác.",
+      "Một dải sáng hình tròn nằm ở chính giữa thiên hà.",
+      "Một đám mây đen che khuất tâm thiên hà."
+    ],
+    c: 1,
+    ex: "Vì Mặt Trời chỉ là một ngôi sao bình thường giữa hàng trăm tỉ ngôi sao, nó sẽ chỉ là một điểm sáng cực nhỏ khi nhìn từ xa."
+  },
+  {
+    id: "55.12",
+    q: "Hệ Mặt Trời chiếm tỉ lệ bao nhiêu về kích thước so với Ngân Hà?",
+    a: ["Gần như tương đương.", "Khoảng một nửa Ngân Hà.", "Một tỉ lệ vô cùng nhỏ.", "Lớn hơn Ngân Hà một chút."],
+    c: 2,
+    ex: "Ngân Hà có đường kính khoảng 100.000 năm ánh sáng, trong khi hệ Mặt Trời quá nhỏ bé để có thể so sánh kích thước trực tiếp."
+  },
+  {
+    id: "55.13",
+    q: "Phát biểu nào sau đây giải thích ĐÚNG về sự chuyển động của hệ Mặt Trời?",
+    a: [
+      "Hệ Mặt Trời đứng yên trong khi Ngân Hà quay quanh nó.",
+      "Hệ Mặt Trời chuyển động quanh tâm Ngân Hà theo một quỹ đạo khép kín.",
+      "Hệ Mặt Trời chuyển động thẳng hàng từ tâm Ngân Hà ra ngoài.",
+      "Hệ Mặt Trời chuyển động hỗn loạn không theo quy luật."
+    ],
+    c: 1,
+    ex: "Dưới tác dụng của lực hấp dẫn từ khối tâm thiên hà, hệ Mặt Trời thực hiện chuyển động quỹ đạo quanh tâm Ngân Hà."
+  },
+  {
+    id: "55.14",
+    q: "Thành phần chính cấu tạo nên Ngân Hà KHÔNG bao gồm yếu tố nào sau đây?",
+    a: ["Hàng trăm tỉ ngôi sao.", "Các đám mây bụi và khí liên sao.", "Hệ Mặt Trời.", "Một bức tường rắn bao quanh toàn bộ vũ trụ."],
+    c: 3,
+    ex: "Vũ trụ là không gian mở, không có bức tường rắn bao quanh các thiên hà hay toàn vũ trụ."
+  },
+  {
+    id: "55.15",
+    q: "Trong các so sánh sau, so sánh nào phản ánh đúng nhất quan hệ giữa hệ Mặt Trời và Ngân Hà?",
+    a: [
+      "Như một giọt nước giữa đại dương bao la.",
+      "Như Trái Đất so với Mặt Trăng.",
+      "Như một bàn tay so với cơ thể con người.",
+      "Như Mặt Trời so với Trái Đất."
+    ],
+    c: 0,
+    ex: "Tỉ lệ một hệ sao so với một thiên hà tương đương với sự nhỏ bé của một giọt nước giữa lòng đại dương."
+  },
+  {
+    id: "55.16",
+    q: "Ngân Hà có đặc điểm gì về độ sáng?",
+    a: [
+      "Tự phát sáng ở mọi nơi do chứa hàng tỉ ngôi sao.",
+      "Chỉ sáng ở vùng tâm, vùng rìa như hệ Mặt Trời hoàn toàn tối đen.",
+      "Không phát sáng, ta thấy nó là nhờ phản xạ ánh sáng.",
+      "Chỉ phát sáng vào ban ngày của Trái Đất."
+    ],
+    c: 0,
+    ex: "Bản thân Ngân Hà chứa hàng tỉ ngôi sao (nguồn sáng tự nhiên) nên tổng thể thiên hà tự phát sáng."
+  },
+  {
+    id: "55.17",
+    q: "Tại sao chúng ta không thể nhìn thấy toàn bộ hình dạng xoắn ốc của Ngân Hà khi đứng từ Trái Đất?",
+    a: [
+      "Vì Ngân Hà không có hình xoắn ốc.",
+      "Vì chúng ta đang nằm bên trong đĩa phẳng của Ngân Hà.",
+      "Vì khoảng cách quá gần làm mắt bị lóa.",
+      "Vì các hành tinh khác che khuất tầm nhìn."
+    ],
+    c: 1,
+    ex: "Do nằm trong mặt phẳng đĩa thiên hà, chúng ta chỉ nhìn thấy Ngân Hà dưới dạng một dải sáng vắt ngang thay vì hình xoắn ốc nhìn từ trên xuống."
+  },
+  {
+    id: "55.18",
+    q: "Hệ Mặt Trời nằm cách tâm Ngân Hà khoảng bao nhiêu năm ánh sáng?",
+    a: ["100 năm ánh sáng.", "1.000 năm ánh sáng.", "26.000 năm ánh sáng.", "90.000 năm ánh sáng."],
+    c: 2,
+    ex: "Đây là khoảng cách ước tính từ hệ Mặt Trời đến nhân (tâm) của Ngân Hà."
+  },
+  {
+    id: "55.19",
+    q: "Nếu Ngân Hà ngừng quay quanh tâm của nó, điều gì sẽ xảy ra với hệ Mặt Trời?",
+    a: [
+      "Hệ Mặt Trời sẽ văng ra khỏi thiên hà ngay lập tức.",
+      "Hệ Mặt Trời sẽ bị lực hấp dẫn kéo rơi về phía tâm thiên hà.",
+      "Hệ Mặt Trời sẽ đứng yên tại chỗ không thay đổi.",
+      "Hệ Mặt Trời sẽ tự phát nổ do mất cân bằng."
+    ],
+    c: 1,
+    ex: "Lực quán tính ly tâm từ chuyển động quay cân bằng với lực hấp dẫn. Nếu ngừng quay, lực hấp dẫn sẽ hút mọi thứ về phía tâm thiên hà."
+  },
+  {
+    id: "55.20",
+    q: "Mặt Trời là một trong số bao nhiêu ngôi sao trong Ngân Hà?",
+    a: ["Khoảng 100 ngôi sao.", "Khoảng 1 triệu ngôi sao.", "Khoảng vài trăm tỉ ngôi sao.", "Khoảng 1 tỉ tỉ ngôi sao."],
+    c: 2,
+    ex: "Số lượng ngôi sao trong Ngân Hà cực kỳ lớn, ước tính khoảng 100 đến 400 tỉ ngôi sao."
+  },
+  {
+    id: "55.21",
+    q: "Sự khác biệt chính về bản chất giữa hệ Mặt Trời và Ngân Hà là gì?",
+    a: [
+      "Hệ Mặt Trời là hệ hành tinh, Ngân Hà là hệ thống chứa nhiều hệ sao.",
+      "Hệ Mặt Trời tự phát sáng, Ngân Hà thì không.",
+      "Ngân Hà quay quanh Mặt Trời.",
+      "Hệ Mặt Trời có hình xoắn ốc, Ngân Hà có hình cầu."
+    ],
+    c: 0,
+    ex: "Hệ Mặt Trời gồm 1 ngôi sao và các hành tinh, còn Ngân Hà là cấp độ tổ chức lớn hơn chứa rất nhiều ngôi sao."
+  },
+  {
+    id: "55.22",
+    q: "Khái niệm 'Năm ánh sáng' dùng để đo đường kính Ngân Hà là đơn vị đo:",
+    a: ["Thời gian.", "Tốc độ ánh sáng.", "Khoảng cách.", "Độ sáng của sao."],
+    c: 2,
+    ex: "Năm ánh sáng là quãng đường ánh sáng đi được trong một năm, dùng để đo những khoảng cách cực lớn trong vũ trụ."
+  },
+  {
+    id: "55.23",
+    q: "Tại sao nói Ngân Hà là một 'hệ phẳng'?",
+    a: [
+      "Vì mọi ngôi sao trong đó đều nằm trên một đường thẳng.",
+      "Vì hầu hết vật chất tập trung trong một đĩa mỏng có đường kính lớn hơn nhiều độ dày.",
+      "Vì nó không có chiều sâu không gian.",
+      "Vì Trái Đất nhìn thấy nó phẳng."
+    ],
+    c: 1,
+    ex: "Cấu trúc đĩa của Ngân Hà có đường kính rất lớn (100.000 năm ánh sáng) nhưng độ dày đĩa chỉ khoảng 1.000 năm ánh sáng."
+  },
+  {
+    id: "55.24",
+    q: "Khi nhìn vào dải Ngân Hà trên trời, những đốm sáng li ti mà ta thấy chủ yếu là:",
+    a: [
+      "Các hành tinh trong hệ Mặt Trời.",
+      "Các ngôi sao nằm xa xôi trong thiên hà của chúng ta.",
+      "Các vệ tinh nhân tạo đang bay.",
+      "Đèn của các trạm không gian."
+    ],
+    c: 1,
+    ex: "Đó là ánh sáng từ các ngôi sao thuộc Ngân Hà nhưng ở khoảng cách rất xa mắt người."
+  }
+];
+
+// --- PHẦN II: TRẮC NGHIỆM ĐÚNG/SAI (BANK_TF) ---
+const BANK_TF = [
+  {
+    id: "55.25",
+    q: "Thảo luận về mối quan hệ giữa hệ Mặt Trời và Ngân Hà, các nhận định sau là đúng hay sai?",
+    items: [
+      "a) Hệ Mặt Trời nằm ở trung tâm của Ngân Hà.",
+      "b) Ngân Hà là một thiên hà có hình dạng đĩa xoắn ốc phẳng.",
+      "c) Hệ Mặt Trời chiếm khoảng 10% tổng kích thước của Ngân Hà.",
+      "d) Toàn bộ hệ Mặt Trời đang chuyển động quay quanh tâm của Ngân Hà."
+    ],
+    c: [false, true, false, true],
+    ex: "a-S (nằm ở rìa); b-Đ; c-S (tỉ lệ cực nhỏ); d-Đ."
+  },
+  {
+    id: "55.26",
+    q: "Về các đặc điểm của dải Ngân Hà trong vũ trụ:",
+    items: [
+      "a) Dải Ngân Hà là toàn bộ vũ trụ bao la.",
+      "b) Mặt Trời chỉ là một ngôi sao nhỏ bé so với hàng tỉ ngôi sao khác trong Ngân Hà.",
+      "c) Ngân Hà thuộc về một cấu trúc lớn hơn được gọi là Nhóm Địa Phương.",
+      "d) Vì ở rìa nên hệ Mặt Trời không chịu ảnh hưởng bởi lực hấp dẫn của Ngân Hà."
+    ],
+    c: [false, true, true, false],
+    ex: "a-S (chỉ là 1 thiên hà); b-Đ; c-Đ; d-S (vẫn chịu lực hấp dẫn để quay quanh tâm)."
+  },
+  {
+    id: "55.27",
+    q: "Thông tin về quy mô và ánh sáng của Ngân Hà:",
+    items: [
+      "a) Khoảng cách hệ Mặt Trời đến tâm Ngân Hà lớn hơn đường kính hệ Mặt Trời.",
+      "b) Ngân Hà có dạng hình cầu nên vị trí nào cũng thấy dải sáng như nhau.",
+      "c) Ánh sáng Ngân Hà ta thấy là tổng hợp ánh sáng từ vô số ngôi sao.",
+      "d) Hệ Mặt Trời là hệ thống duy nhất trong Ngân Hà có các hành tinh."
+    ],
+    c: [true, false, true, false],
+    ex: "a-Đ; b-S (dạng đĩa phẳng); c-Đ; d-S (nhiều sao khác cũng có hệ hành tinh)."
+  },
+  {
+    id: "55.28",
+    q: "Trong mô hình mô phỏng thiên hà, hãy đánh giá các ý kiến sau:",
+    items: [
+      "a) Ngân Hà đứng yên tuyệt đối trong vũ trụ.",
+      "b) Hệ Mặt Trời nằm trên một nhánh xoắn ốc của Ngân Hà.",
+      "c) Ánh sáng mất 100.000 năm để đi hết đường kính Ngân Hà.",
+      "d) Mặt Trời nằm ở trung tâm điều khiển sự quay của toàn bộ Ngân Hà."
+    ],
+    c: [false, true, true, false],
+    ex: "a-S (thiên hà di chuyển trong vũ trụ); b-Đ; c-Đ; d-S (tâm thiên hà là một lỗ đen siêu trọng)."
+  },
+  {
+    id: "55.29",
+    q: "Về sự tồn tại của hệ Mặt Trời trong thiên hà:",
+    items: [
+      "a) Nếu hệ Mặt Trời biến mất, hình dạng Ngân Hà gần như không đổi.",
+      "b) Hệ Mặt Trời và Ngân Hà là hai hệ thống sao nằm cạnh nhau.",
+      "c) Mọi ngôi sao thấy bằng mắt thường đều nằm ngoài Ngân Hà.",
+      "d) Ngân Hà phẳng như một cái đĩa và hệ Mặt Trời nằm sâu trong đĩa đó."
+    ],
+    c: [true, false, false, true],
+    ex: "a-Đ; b-S (hệ Mặt Trời nằm trong Ngân Hà); c-S (đều thuộc Ngân Hà); d-Đ."
+  },
+  {
+    id: "55.30",
+    q: "Phân tích hình ảnh dải Ngân Hà trên bầu trời:",
+    items: [
+      "a) Dải sáng đó thực chất là một đám mây khí nóng bao quanh hệ Mặt Trời.",
+      "b) Ta thấy dải sáng vì đang nhìn từ mép của một cái đĩa phẳng.",
+      "c) Hệ Mặt Trời cách tâm Ngân Hà khoảng 2/3 bán kính của nó.",
+      "d) Độ sáng dải Ngân Hà không đổi dù quan sát ở bất kì đâu trên Trái Đất."
+    ],
+    c: [false, true, true, false],
+    ex: "a-S (là ánh sáng các ngôi sao xa); b-Đ; c-Đ; d-S (phụ thuộc điều kiện quan sát)."
+  },
+  {
+    id: "55.31",
+    q: "Xét về vận động và cấu tạo thiên hà:",
+    items: [
+      "a) Lực hấp dẫn giữ hệ Mặt Trời ở lại trong cấu trúc Ngân Hà.",
+      "b) Ngân Hà được cấu tạo bởi 8 hành tinh giống hệ Mặt Trời.",
+      "c) Hệ Mặt Trời không phải trung tâm của Ngân Hà hay vũ trụ.",
+      "d) Tốc độ quay của hệ Mặt Trời quanh tâm bằng tốc độ ánh sáng."
+    ],
+    c: [true, false, true, false],
+    ex: "a-Đ; b-S (hàng tỉ sao); c-Đ; d-S (nhỏ hơn nhiều tốc độ ánh sáng)."
+  },
+  {
+    id: "55.32",
+    q: "Những sự thật cần nhớ về Ngân Hà:",
+    items: [
+      "a) Hệ Mặt Trời là phần già nhất của Ngân Hà.",
+      "b) Ngân Hà là một trong hàng tỉ thiên hà tạo nên vũ trụ.",
+      "c) Tên gọi Milky Way bắt nguồn từ hình ảnh dải sáng mờ trắng như sữa.",
+      "d) Khoảng không gian giữa các ngôi sao hoàn toàn trống rỗng."
+    ],
+    c: [false, true, true, false],
+    ex: "a-S; b-Đ; c-Đ; d-S (có khí và bụi liên sao)."
+  }
+];
+
+// --- PHẦN III: NHẬN ĐỊNH ĐÚNG (BANK_SHORT) ---
+const BANK_SHORT = [
+  {
+    id: "55.33",
+    q: "Cho các nhận định:\n1. Hệ Mặt Trời là một phần của Ngân Hà.\n2. Ngân Hà quay quanh Trái Đất.\n3. Ngân Hà chứa hàng trăm tỉ hệ sao.\n4. Hệ Mặt Trời nằm ở lõi Ngân Hà.\n5. Mặt Trời chuyển động quanh tâm Ngân Hà.\n6. Hệ Mặt Trời chiếm nửa chiều dài Ngân Hà.",
+    c: "135",
+    ex: "Các nhận định 1, 3, 5 đúng. 2 sai (do Trái Đất tự quay nên ta cảm thấy vậy), 4 sai (nằm ở rìa), 6 sai (quá nhỏ bé)."
+  },
+  {
+    id: "55.34",
+    q: "Khẳng định về cấu trúc thiên hà:\n1. Ngân Hà dạng đĩa phẳng xoắn ốc.\n2. Tên tiếng Anh là Andromeda.\n3. Dải sáng mờ là Ngân Hà nhìn từ bên trong.\n4. Hệ Mặt Trời cách tâm khoảng 26.000 năm ánh sáng.\n5. Các sao đều giống hệt Mặt Trời.\n6. Ngân Hà là hệ thống lớn nhất vũ trụ.",
+    c: "134",
+    ex: "1, 3, 4 đúng. 2 sai (Milky Way), 5 sai (rất đa dạng), 6 sai (còn cụm thiên hà)."
+  },
+  {
+    id: "55.35",
+    q: "Vị trí hệ Mặt Trời trong thiên hà:\n1. Mặt Trời nằm trên một nhánh xoắn ốc.\n2. Hệ Mặt Trời đứng yên trong Ngân Hà.\n3. Ngân Hà đường kính 100.000 năm ánh sáng.\n4. Hệ Mặt Trời cách tâm khoảng 2/3 bán kính.\n5. Hấp dẫn Ngân Hà không tác động đến Trái Đất.\n6. Có rất nhiều thiên hà khác tương tự Ngân Hà.",
+    c: "1346",
+    ex: "1, 3, 4, 6 đúng. 2 sai (đều chuyển động), 5 sai (hấp dẫn tác động mọi nơi)."
+  },
+  {
+    id: "55.36",
+    q: "Đặc điểm vật lí Ngân Hà và hệ Mặt Trời:\n1. Ngân Hà sáng nhờ hàng tỉ ngôi sao hợp lại.\n2. Hệ Mặt Trời nằm sâu bên trong Ngân Hà.\n3. Mọi ngôi sao đều quay quanh tâm Ngân Hà.\n4. Ngân Hà là khối cầu đặc.\n5. Khoảng cách giữa các sao lân cận là cực lớn.\n6. Hệ Mặt Trời điều khiển hoạt động Ngân Hà.",
+    c: "1235",
+    ex: "1, 2, 3, 5 đúng. 4 sai (dạng đĩa), 6 sai (quá nhỏ)."
+  },
+  {
+    id: "55.37",
+    q: "Phân tích dải sáng Ngân Hà:\n1. Trông giống con đường mờ trắng.\n2. Thấy rõ bằng mắt thường khi trời tối, không trăng.\n3. Do ánh sáng Mặt Trời chiếu vào khí quyển.\n4. Tập trung nhiều sao hơn các vùng khác.\n5. Chứng minh cấu trúc dạng đĩa.\n6. Mọi thiên thể trong đó thuộc hệ Mặt Trời.",
+    c: "1245",
+    ex: "1, 2, 4, 5 đúng. 3 sai (là sao ở xa), 6 sai (là các hệ sao khác)."
+  },
+  {
+    id: "55.38",
+    q: "Mối quan hệ không gian trong vũ trụ:\n1. Trái Đất quay quanh Mặt Trời, Mặt Trời quay quanh tâm Ngân Hà.\n2. Hệ Mặt Trời nằm ở trung tâm vũ trụ.\n3. Ngân Hà phẳng chứa vài trăm tỉ sao.\n4. Ánh sáng từ tâm đến Trái Đất mất 26.000 năm.\n5. Ngân Hà là thiên hà xoắn ốc duy nhất.\n6. Hệ Mặt Trời nằm ở vùng rìa Ngân Hà.",
+    c: "1346",
+    ex: "1, 3, 4, 6 đúng. 2 sai (không phải trung tâm), 5 sai (có nhiều thiên hà xoắn ốc khác)."
+  },
+  {
+    id: "55.39",
+    q: "Các yếu tố ảnh hưởng vị trí hệ Mặt Trời:\n1. Nằm ở rìa giúp tránh bức xạ cao từ tâm.\n2. Cách tâm 26.000 năm ánh sáng là rất lớn.\n3. Hệ Mặt Trời dễ dàng rời khỏi Ngân Hà.\n4. Tốc độ quay quanh tâm khoảng 220 km/s.\n5. Ngân Hà chứa bụi và khí để tạo sao mới.\n6. Hình dạng Ngân Hà không đổi theo thời gian.",
+    c: "1245",
+    ex: "1, 2, 4, 5 đúng. 3 sai (hấp dẫn cực lớn giữ lại), 6 sai (thiên hà tiến hóa)."
+  },
+  {
+    id: "55.40",
+    q: "Tổng kết kiến thức Ngân Hà:\n1. Hệ Mặt Trời là thành viên nhỏ bé của Ngân Hà.\n2. Ngân Hà chứa hàng trăm tỉ ngôi sao.\n3. Trái Đất điều khiển sự quay Ngân Hà.\n4. Dải Ngân Hà là phần thiên hà nhìn từ Trái Đất.\n5. Ánh sáng sao là nguồn sáng tự nhiên.\n6. Hệ Mặt Trời nằm ngay sát tâm Ngân Hà.",
+    c: "1245",
+    ex: "1, 2, 4, 5 đúng. 3 sai (Trái Đất quá nhỏ), 6 sai (nằm ở rìa)."
+  }
+];
+    // --- STATE MANAGER ---
+    let state_data = {
+        user: { name: '', sbd: '', class: '', school: '', mcImg: '', playerImg: '' },
+        mode: '', questions: [], currentIdx: 0, score: 0, timer: 180, timerRef: null,
+        startTime: null, duration: 0, helps: { '5050': false, 'audience': false, 'call': false, 'expert': false },
+        isOver: false, adminData: [], userAnswers: Array(20).fill(null), targetDelId: null
+    };
+
+    // --- SYSTEM LOGIC ---
+    function renderLadder() {
+        const container = document.getElementById('ladder-container'); 
+        if(!container) return; container.innerHTML = '';
+        const scores = [1,2,3,4,5,5.4,5.8,6.2,6.6,7,7.3,7.6,7.9,8.2,8.5,8.8,9.1,9.4,9.7,10];
+        scores.forEach((s, i) => {
+            const div = document.createElement('div');
+            div.className = `ladder-row ${[4,9,19].includes(i) ? 'active' : ''}`;
+            div.id = `lad-${i}`; div.innerHTML = `<span>${i+1}</span><span>${s.toFixed(1)}</span>`;
+            container.appendChild(div);
+        });
+    }
+
+    function renderExamNav() {
+        const grid = document.getElementById('exam-grid'); 
+        if(!grid) return; grid.innerHTML = '';
+        for(let i=0; i<20; i++) {
+            const node = document.createElement('div');
+            node.className = `exam-node ${state_data.userAnswers[i] !== null ? 'done' : ''} ${state_data.currentIdx === i ? 'current' : ''}`;
+            node.innerText = i+1; node.onclick = () => { playPing(); state_data.currentIdx = i; loadQ(); };
+            grid.appendChild(node);
+        }
+    }
+
+    function loadQ() {
+        const q = state_data.questions[state_data.currentIdx];
+        if(!q) return;
+        document.getElementById('q-number').innerText = `CÂU ${state_data.currentIdx + 1}`;
+        document.getElementById('q-score-ui').innerText = `ĐIỂM: ${state_data.score.toFixed(1)}`;
+        document.getElementById('q-text').innerText = q.q;
+        document.getElementById('q-hint-box')?.classList.add('hidden');
+        document.getElementById('btn-submit')?.classList.remove('hidden');
+        document.getElementById('btn-next')?.classList.add('hidden');
+        document.getElementById('h-expert').classList.toggle('hidden', state_data.currentIdx < 12);
+        document.getElementById('btn-stop').classList.toggle('hidden', state_data.currentIdx < 5 || state_data.mode === 'KIEM_TRA');
+
+        const opts = document.getElementById('q-options'); opts.innerHTML = '';
+        
+        if (state_data.currentIdx < 12) {
+            q.a.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = `option-btn ${q.userChoice === i ? 'option-selected' : ''}`;
+                btn.innerHTML = `<span class="gold-text mr-3 font-black text-xs text-white">${String.fromCharCode(65+i)}.</span> ${opt}`;
+                btn.onclick = () => { playPing(); document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('option-selected')); btn.classList.add('option-selected'); q.userChoice = i; };
+                opts.appendChild(btn);
+            });
+        } else if (state_data.currentIdx < 16) {
+            if(!q.userChoice) q.userChoice = [null, null, null, null];
+            q.items.forEach((item, i) => {
+                const row = document.createElement('div');
+                row.className = 'p-2 glass rounded-xl flex items-center justify-between gap-1';
+                row.innerHTML = `<span class="flex-1 text-white text-sm font-bold text-left font-black">${String.fromCharCode(97+i)}) ${item}</span>
+                <div class="flex gap-1 shrink-0">
+                    <button id="tf-${i}-t" onclick="window.setTF(${i}, true)" style="font-size: 10pt !important;" class="tf-btn ${q.userChoice[i] === true ? 'bg-green-600' : 'bg-white/10'} text-white">ĐÚNG</button>
+                   <button id="tf-${i}-f" onclick="window.setTF(${i}, false)" style="font-size: 10pt !important;" class="tf-btn ${q.userChoice[i] === false ? 'bg-red-600' : 'bg-white/10'} text-white">SAI</button>
+                </div>`;
+                opts.appendChild(row);
+            });
+        } else {
+            const wrap = document.createElement('div');
+            wrap.className = 'flex flex-col items-center space-y-4';
+            wrap.innerHTML = `<p class="text-[10px] gold-text italic font-black text-center text-white">Nhập từ trái sang phải, nếu đáp án có dưới 4 kí tự thì các ô sau để trống; nếu là số thập phân thì nhập dấu phẩy (,), ví dụ 0,52</p>
+            <div class="flex gap-2">
+                <input type="text" maxlength="1" class="digit-box" oninput="if(this.value && this.nextElementSibling) this.nextElementSibling.focus()" value="${q.userVal?.[0]||''}">
+                <input type="text" maxlength="1" class="digit-box" oninput="if(this.value && this.nextElementSibling) this.nextElementSibling.focus()" value="${q.userVal?.[1]||''}">
+                <input type="text" maxlength="1" class="digit-box" oninput="if(this.value && this.nextElementSibling) this.nextElementSibling.focus()" value="${q.userVal?.[2]||''}">
+                <input type="text" maxlength="1" class="digit-box" value="${q.userVal?.[3]||''}">
+            </div>`;
+            opts.appendChild(wrap);
+        }
+        
+        if(state_data.mode !== 'KIEM_TRA') {
+            document.querySelectorAll('.ladder-row').forEach(r => r.classList.remove('active'));
+            document.getElementById(`lad-${state_data.currentIdx}`)?.classList.add('active');
+        } else renderExamNav();
+        startTimer();
+        if (window.MathJax) MathJax.typesetPromise();
+    }
+
+    async function finishGame() {
+        if (state_data.mode === 'KIEM_TRA' && state_data.userAnswers.filter(a => a !== null).length < 20) return alert("Em chưa làm đủ 20 câu!");
+        state_data.isOver = true; clearInterval(state_data.timerRef);
+        document.getElementById('screen-game')?.classList.add('hidden');
+        document.getElementById('screen-result')?.classList.remove('hidden');
+        
+        const isEx = state_data.mode === 'KIEM_TRA';
+        if(isEx) state_data.score = state_data.userAnswers.reduce((sum, item) => sum + (item ? item.earned : 0), 0);
+        
+        const final = Math.min(10.0, Math.round(state_data.score * 10) / 10);
+        const resScore = document.getElementById('res-score');
+        if(resScore) resScore.innerText = final.toFixed(1);
+        
+        const resRank = document.getElementById('res-rank');
+        let rank = final >= 9 ? "XUẤT SẮC" : (final >= 8 ? "TỐT" : (final >= 5 ? "KHÁ" : (final >= 3.5 ? "ĐẠT" : "CHƯA ĐẠT")));
+        if(resRank) resRank.innerText = rank;
+        
+        const resSum = document.getElementById('res-summary');
+        if(resSum) resSum.innerHTML = `Chúc mừng Triệu phú tri thức <b>${state_data.user.name}</b>, SBD: ${state_data.user.sbd}, lớp ${state_data.user.class}, trường ${state_data.user.school}, ${final.toFixed(1)} điểm, xếp loại ${rank}.`;
+        
+        if(isEx) {
+            document.getElementById('scratch-msg').classList.remove('hidden');
+            document.getElementById('scratch-card-wrapper').classList.remove('hidden');
+            initScratchCard();
+        } else {
+            document.getElementById('scratch-card-wrapper').classList.remove('hidden');
+            document.getElementById('result-info-box').style.opacity = "1";
+            document.getElementById('btn-show-hist')?.classList.remove('hidden');
+            const canvas = document.getElementById('scratch-canvas');
+            if(canvas) canvas.style.display = 'none';
+        }
+
+        await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'results'), { 
+            ...state_data.user, 
+            score: final, 
+            mode: state_data.mode, 
+            duration: Math.floor((new Date() - state_data.startTime) / 1000), 
+            timestamp: serverTimestamp() 
+        });
+    }
+
+    function initScratchCard() {
+        const wrapper = document.getElementById('scratch-card-wrapper');
+        const canvas = document.getElementById('scratch-canvas');
+        const infoBox = document.getElementById('result-info-box');
+        if(!canvas || !infoBox) return;
+        
+        infoBox.style.opacity = "0";
+        const ctx = canvas.getContext('2d');
+        const rect = infoBox.getBoundingClientRect();
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+        
+        ctx.fillStyle = '#94a3b8'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.font = 'bold 16px Roboto'; ctx.fillStyle = '#1e293b'; ctx.textAlign = 'center';
+        ctx.fillText('CÀO ĐỂ XEM ĐIỂM SỐ', canvas.width/2, canvas.height/2 + 5);
+
+        let drawing = false;
+        const totalPixels = canvas.width * canvas.height;
+
+        const scratch = (e) => {
+            if(!drawing) return;
+            const r = canvas.getBoundingClientRect();
+            const x = (e.clientX || (e.touches && e.touches[0].clientX)) - r.left;
+            const y = (e.clientY || (e.touches && e.touches[0].clientY)) - r.top;
+            ctx.globalCompositeOperation = 'destination-out'; ctx.beginPath(); ctx.arc(x, y, 25, 0, 6.3); ctx.fill();
+            
+            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            let count = 0; for(let i = 3; i < imageData.data.length; i += 4) { if(imageData.data[i] === 0) count++; }
+            const ratio = count / totalPixels;
+            
+            infoBox.style.opacity = Math.min(1, ratio * 2);
+            if(ratio > 0.45) document.getElementById('btn-show-hist')?.classList.remove('hidden');
+        };
+        canvas.addEventListener('mousedown', () => drawing = true);
+        canvas.addEventListener('mouseup', () => drawing = false);
+        canvas.addEventListener('mousemove', scratch);
+        canvas.addEventListener('touchstart', (e) => { e.preventDefault(); drawing = true; });
+        canvas.addEventListener('touchend', () => drawing = false);
+        canvas.addEventListener('touchmove', scratch);
+    }
+
+    function startTimer() {
+        clearInterval(state_data.timerRef); state_data.timer = 180;
+        state_data.timerRef = setInterval(() => {
+            state_data.timer--; 
+            const el = document.getElementById('ui-timer');
+            if(el) el.innerText = `${state_data.timer}s`;
+            if (state_data.timer <= 0) { clearInterval(state_data.timerRef); finishGame(); }
+        }, 1000);
+    }
+
+    // --- WINDOW ATTACH ---
+    Object.assign(window, {
+        showModal: (id) => { playPing(); document.getElementById(id)?.classList.remove('hidden'); },
+        hideModal: (id) => { playPing(); document.getElementById(id)?.classList.add('hidden'); },
+        closeMilestone: () => { playPing(); document.getElementById('milestone-modal')?.classList.add('hidden'); },
+        confirmStop: () => { playPing(); if(confirm("Dừng cuộc chơi để bảo toàn điểm?")) finishGame(); },
+        enterNext: (e, nextId) => { if (e.key === 'Enter') { e.preventDefault(); document.getElementById(nextId)?.focus(); playPing(); } },
+        previewImg: async (input, targetId, type) => {
+            if (input.files?.[0]) {
+                const reader = new FileReader(); reader.onload = async e => {
+                    const compressed = await compressImage(e.target.result); document.getElementById(targetId).src = compressed;
+                    if(type === 'mc') state_data.user.mcImg = compressed; else state_data.user.playerImg = compressed;
+                }; reader.readAsDataURL(input.files[0]);
+            }
+        },
+        startGame: (mode) => {
+            playPing();
+            const n = document.getElementById('in-name').value, s = document.getElementById('in-sbd').value, c = document.getElementById('in-class').value, sc = document.getElementById('in-school').value;
+            if (!n || !s || !c || !sc) return alert("Em hãy nhập đủ thông tin nhé!");
+            state_data.user = { name: n, sbd: s, class: c, school: sc, mcImg: document.getElementById('view-mc').src, playerImg: document.getElementById('view-player').src };
+            localStorage.setItem('mil_v3_user_save_pro', JSON.stringify(state_data.user));
+            state_data.mode = mode; state_data.startTime = new Date(); state_data.userAnswers = Array(20).fill(null); state_data.currentIdx = 0; state_data.score = 0;
+            const q1 = shuffleArray([...BANK_MCQ]).slice(0, 12).map(q => { const o = q.a.map((v, i) => ({v, isCorrect: i === q.c})); shuffleArray(o); return {...q, a: o.map(x => x.v), c: o.findIndex(x => x.isCorrect)}; });
+            state_data.questions = [...q1, ...shuffleArray([...BANK_TF]).slice(0, 4), ...shuffleArray([...BANK_SHORT]).slice(0, 4)];
+            
+            if (mode === 'KIEM_TRA' || mode === 'GHE_NONG') {
+                try {
+                    const d = document.documentElement;
+                    if(d.requestFullscreen) d.requestFullscreen().catch(()=>{});
+                    else if(d.webkitRequestFullscreen) d.webkitRequestFullscreen().catch(()=>{});
+                } catch(e) {}
+            }
+
+            document.getElementById('screen-home')?.classList.add('hidden');
+            document.getElementById('screen-game')?.classList.remove('hidden');
+            document.getElementById('ui-p-name').innerText = n; document.getElementById('ui-p-info').innerText = `${s} | ${c} | ${sc}`;
+            document.getElementById('game-mc-img').src = state_data.user.mcImg; document.getElementById('game-player-img').src = state_data.user.playerImg;
+            const isEx = mode === 'KIEM_TRA';
+            document.getElementById('help-btns').classList.toggle('hidden', isEx);
+            document.getElementById('ladder-container').classList.toggle('hidden', isEx);
+            document.getElementById('exam-nav').classList.toggle('hidden', !isEx);
+            document.getElementById('q-score-ui').classList.toggle('hidden', isEx);
+            if(!isEx) renderLadder(); else renderExamNav();
+            loadQ();
+        },
+        useHelp: (type) => {
+            if(state_data.helps[type]) return; state_data.helps[type] = true; playPing();
+            document.getElementById(`h-${type}`).classList.add('opacity-30', 'grayscale');
+            const q = state_data.questions[state_data.currentIdx], box = document.getElementById('q-hint-box'); box.classList.remove('hidden');
+            if(type === '5050' && state_data.currentIdx < 12) {
+                const btns = document.querySelectorAll('.option-btn'); let count = 0;
+                [0,1,2,3].sort(()=>Math.random()-0.5).forEach(i => { if(i !== q.c && count < 2) { btns[i].style.visibility = 'hidden'; count++; } });
+            } else {
+                const currentLetter = String.fromCharCode(65 + q.c);
+                const advice = q.ex.replace(/Phương án [A-D] ĐÚNG/g, `Phương án ${currentLetter} ĐÚNG`);
+                box.innerHTML = `<b class="text-yellow-400 uppercase text-[10pt]">Trợ giúp giáo khoa:</b><br>${advice}`;
+            }
+        },
+        setTF: (idx, val) => { playPing(); state_data.questions[state_data.currentIdx].userChoice[idx] = val; loadQ(); },
+        submitAns: () => {
+            playPing(); const q = state_data.questions[state_data.currentIdx]; let earned = 0, isCorrect = false;
+            const ladderScores = [1,2,3,4,5,5.4,5.8,6.2,6.6,7,7.3,7.6,7.9,8.2,8.5,8.8,9.1,9.4,9.7,10.0];
+            if (state_data.currentIdx < 12) {
+                if (q.userChoice === undefined) return alert("Chọn đáp án!");
+                isCorrect = (q.userChoice === q.c);
+                earned = isCorrect ? (state_data.mode === 'KIEM_TRA' ? 0.4 : (ladderScores[state_data.currentIdx] - (state_data.currentIdx > 0 ? ladderScores[state_data.currentIdx-1] : 0))) : 0;
+            } else if (state_data.currentIdx < 16) {
+                if (!q.userChoice || q.userChoice.includes(null)) return alert("Hãy hoàn thành đủ 4 ý!");
+                let hits = 0; q.userChoice.forEach((v, i) => { if(v === q.c[i]) hits++; });
+                if (state_data.mode === 'KIEM_TRA') earned = [0, 0.2, 0.4, 0.6, 0.8][hits];
+                else earned = (hits === 4) ? (ladderScores[state_data.currentIdx] - (state_data.currentIdx > 0 ? ladderScores[state_data.currentIdx-1] : 0)) : 0;
+                isCorrect = (hits === 4);
+            } else {
+                const val = Array.from(document.querySelectorAll('.digit-box')).map(i => i.value).join('').replace('.', ',');
+                if (!val) return alert("Hãy nhập kết quả!");
+                q.userVal = val; isCorrect = (val === q.c);
+                earned = isCorrect ? (state_data.mode === 'KIEM_TRA' ? 0.5 : (ladderScores[state_data.currentIdx] - (state_data.currentIdx > 0 ? ladderScores[state_data.currentIdx-1] : 0))) : 0;
+            }
+            state_data.userAnswers[state_data.currentIdx] = { earned, isCorrect, userChoice: q.userChoice, userVal: q.userVal };
+            if (state_data.mode === 'KIEM_TRA') { if(state_data.currentIdx >= 19) finishGame(); else { state_data.currentIdx++; loadQ(); } }
+            else { if (!isCorrect) { const btns = document.querySelectorAll('.option-btn'); if(btns[q.c])btns[q.c].classList.add('option-correct'); if(btns[q.userChoice])btns[q.userChoice].classList.add('option-wrong'); setTimeout(finishGame, 1500); } 
+                else { state_data.score = ladderScores[state_data.currentIdx]; if(state_data.currentIdx === 19) finishGame(); else { 
+                    if(state_data.currentIdx==4||state_data.currentIdx==9){
+                        const h_txt = state_data.currentIdx==4?"Người thân & Khán giả":"Chuyên gia";
+                        document.getElementById('ms-text').innerHTML = `Vượt qua câu ${state_data.currentIdx+1}, bạn đã giành được ${state_data.score.toFixed(1)} điểm và nhận thêm sự trợ giúp từ ${h_txt}.`;
+                        window.showModal('milestone-modal');
+                    }
+                    document.getElementById('btn-submit').classList.add('hidden'); document.getElementById('btn-next').classList.remove('hidden'); 
+                } } }
+        },
+        nextQ: () => { playPing(); if(state_data.currentIdx < 19) { state_data.currentIdx++; loadQ(); } },
+        checkAdmin: () => { if(document.getElementById('admin-pass').value === '112233@@') { window.hideModal('modal-login'); showAdmin(); } else alert("Sai!"); },
+        exportExcel: () => { 
+            const dataToExport = state_data.adminData.map((d, i) => ({ "STT": i+1, "SBD": d.sbd, "Họ Tên": d.name, "Lớp": d.class, "Trường": d.school, "Chế độ": d.mode, "Điểm": d.score, "Thời gian làm bài (giây)": d.duration, "Nộp Lúc": d.timeStr }));
+            const ws = XLSX.utils.json_to_sheet(dataToExport); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "KetQua"); XLSX.writeFile(wb, "ket_qua_edu30.xlsx"); 
+        },
+        deleteRes: (id) => { playPing(); state_data.targetDelId = id; document.getElementById('modal-delete-confirm').classList.remove('hidden'); },
+        cancelDelete: () => { playPing(); document.getElementById('modal-delete-confirm').classList.add('hidden'); state_data.targetDelId = null; },
+        confirmDelete: async () => { if(document.getElementById('delete-pass-input').value === 'Admin123@') { await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'results', state_data.targetDelId)); window.cancelDelete(); showAdmin(); } else alert("Sai!"); },
+        showHistory: () => {
+            const list = document.getElementById('history-list'); if(!list) return; list.innerHTML = '';
+            state_data.questions.forEach((q, i) => { const ua = state_data.userAnswers[i]; if(!ua) return;
+                const div = document.createElement('div'); div.className = `p-5 glass rounded-3xl border-l-8 ${ua.isCorrect ? 'border-green-500' : 'border-red-500'} mb-6 text-black bg-white shadow-lg text-left`;
+                const currentLetter = String.fromCharCode(65 + q.c);
+                const adviceFixed = q.ex.replace(/Phương án [A-D] ĐÚNG/g, `Phương án ${currentLetter} ĐÚNG`);
+                let h = `<div class="text-[9px] font-black uppercase mb-2 text-slate-400">CÂU ${i+1} (${ua.earned.toFixed(2)}đ)</div><div class="text-sm font-bold mb-4 text-left text-black font-black">${q.q}</div>`;
+                if (i < 12) h += `<div class="space-y-2">` + q.a.map((o, idx) => `<div class="p-3 rounded-xl border-2 ${idx === q.c ? 'bg-green-50 border-green-500' : (idx === ua.userChoice ? 'bg-red-50 border-red-500' : 'bg-slate-50')} text-xs font-bold text-left text-black font-black">${o}</div>`).join('') + `</div>`;
+                else if (i < 16) h += `<div class="space-y-2">` + q.items.map((it, idx) => `<div class="p-2 border-b text-xs ${ua.userChoice[idx] === q.c[idx] ? 'text-green-600' : 'text-red-600'} font-bold text-left font-black">${it} → <span class="uppercase">${ua.userChoice[idx]?'ĐÚNG':'SAI'}</span></div>`).join('') + `</div>`;
+                else h += `<div class="p-4 bg-slate-100 rounded-xl mb-4 text-xs font-black text-black text-left text-black font-black">BẠN NHẬP: ${ua.userVal} | ĐÁP ÁN: ${q.c}</div>`;
+                h += `<div class="p-3 bg-blue-50 rounded-xl text-xs italic text-blue-800 text-left font-black"><b>PHÂN TÍCH:</b> ${adviceFixed}</div>`;
+                div.innerHTML = h; list.appendChild(div);
+            });
+            window.showModal('modal-history');
+        },
+        sortAdmin: (key) => { state_data.adminData.sort((a, b) => (a[key] > b[key] ? 1 : -1)); renderAdminTable(); },
+        showStats: async () => {
+            let c = {XS:0,T:0,K:0,D:0,CD:0,tt:state_data.adminData.length}; state_data.adminData.forEach(d => { if(d.score >= 9) c.XS++; else if(d.score >= 8) c.T++; else if(d.score >= 5) c.K++; else if(d.score >= 3.5) c.D++; else c.CD++; });
+            const labels = {XS:'Xuất sắc',T:'Tốt',K:'Khá',D:'Đạt',CD:'Chưa đạt'}, colors = {XS:'bg-yellow-400',T:'bg-green-500',K:'bg-blue-500',D:'bg-orange-500',CD:'bg-red-600'};
+            document.getElementById('stats-bars').innerHTML = Object.keys(labels).map(k => { const p = (c[k]/(c.tt || 1) * 100).toFixed(1); return `<div class="mb-4 text-black"><div class="flex justify-between text-xs font-black text-left"><span>${labels[k]}</span><span>${p}%</span></div><div class="h-3 bg-slate-200 rounded-full overflow-hidden"><div class="${colors[k]} h-full transition-all duration-1000" style="width:${p}%"></div></div></div>`; }).join('');
+            window.showModal('modal-stats');
+        }
+    });
+
+    async function showAdmin() {
+        document.getElementById('screen-home')?.classList.add('hidden');
+        document.getElementById('screen-admin')?.classList.remove('hidden');
+        const snap = await getDocs(query(collection(db, 'artifacts', appId, 'public', 'data', 'results')));
+        state_data.adminData = []; snap.forEach(d => { const dt = d.data(); state_data.adminData.push({ id: d.id, ...dt, timeStr: dt.timestamp ? dt.timestamp.toDate().toLocaleString('vi-VN') : 'N/A' }); });
+        renderAdminTable();
+    }
+
+    function renderAdminTable() {
+        const tbody = document.getElementById('admin-tbody'); if(!tbody) return; tbody.innerHTML = '';
+        state_data.adminData.forEach((d, i) => { tbody.innerHTML += `<tr class="hover:bg-blue-50 text-[6.5px]"><td>${d.sbd}</td><td class="text-left font-bold text-blue-800">${d.name}</td><td>${d.class||''}</td><td>${d.school||''}</td><td class="font-black text-red-600">${(d.score || 0).toFixed(1)}</td><td><button onclick="window.deleteRes('${d.id}')" class="bg-red-600 text-white w-5 h-5 rounded-full font-black text-[7px]">X</button></td></tr>`; });
+    }
+
+    // --- STARTUP ---
+    signInAnonymously(auth);
+    onAuthStateChanged(auth, u => {
+        const saved = localStorage.getItem('mil_v3_user_save_pro');
+        if (saved) {
+            const data = JSON.parse(saved);
+            if(data.name) document.getElementById('in-name').value = data.name;
+            if(data.sbd) document.getElementById('in-sbd').value = data.sbd;
+            if(data.class) document.getElementById('in-class').value = data.class;
+            if(data.school) document.getElementById('in-school').value = data.school;
+            if(data.mcImg) document.getElementById('view-mc').src = data.mcImg;
+            if(data.playerImg) document.getElementById('view-player').src = data.playerImg;
+        }
+    });
+</script>
+</body>
+</html>
